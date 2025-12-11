@@ -603,12 +603,10 @@ server.post("/Login", (req,res) => {
     })
 
 server.get("/logout", (req, res) => {
-    // Desloga o usuário
     req.session.dadosLogin = {
         Logado: false
     };
 
-    // limpa o cookie de acesso (opcional)
     res.clearCookie("acesso");
 
     res.redirect("/Login");
